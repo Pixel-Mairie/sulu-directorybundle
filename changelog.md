@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.8.1 (08/12/2026)
+## 2.9.0 (08/12/2026)
 
 + Replace Fancybox (jsDelivr) by GLightbox served from the bundle
 + Improve accessibility of card detail: alt text on images, title on video
