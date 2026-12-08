@@ -47,7 +47,9 @@ class Setting implements AuditableInterface
     #[Serializer\Expose()]
     private ?array $location = null;
 
-    #[ORM\Column(type: "string", length: 20, options: ["default" => self::MAP_TILE_FILTER_WARM])]
+    #[ORM\Column(type: "string", length: 20, options: [
+        "default" => self::MAP_TILE_FILTER_WARM,
+    ])]
     #[Serializer\Expose()]
     private string $mapTileFilter = self::MAP_TILE_FILTER_WARM;
 

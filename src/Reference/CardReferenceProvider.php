@@ -25,7 +25,10 @@ class CardReferenceProvider
             $locale,
             mb_substr($card->getName() ?? '', 0, 191),
             $context,
-            ['id' => $card->getId(), 'locale' => $locale],
+            [
+                'id' => $card->getId(),
+                'locale' => $locale,
+            ],
         );
 
         if ($logo = $card->getLogo()) {

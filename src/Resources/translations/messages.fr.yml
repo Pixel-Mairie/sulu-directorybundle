@@ -6,3 +6,10 @@ address: Adresse
 our.social.medias: Nos réseaux sociaux
 directory: Annuaire
 card.emptyCard: Sélectionner une fiche
+card.enlarge_image: agrandir l'image
+card.video: Vidéo
+card.image_gallery: Image galerie
+card.lightbox.dialog: Visionneuse d'images
+card.lightbox.close: Fermer
+card.lightbox.prev: Image précédente
+card.lightbox.next: Image suivante
