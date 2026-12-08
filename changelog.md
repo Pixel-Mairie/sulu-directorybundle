@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.8.1 (08/12/2026)
+
++ Replace Fancybox (jsDelivr) by GLightbox served from the bundle
++ Improve accessibility of card detail: alt text on images, title on video
++ Improve lightbox accessibility: alt text on enlarged images, French labels, aria-modal, focus back on the link when closing
+- Fix longdesc attribute of the video iframe
+
 ## 2.8.0 (31/08/2026)
 
 + Add configurable map tile filters

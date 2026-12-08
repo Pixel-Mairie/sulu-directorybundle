@@ -10,13 +10,12 @@
     } %}
 {% endblock %}
 
- {% block breadcrumb %}
+{% block breadcrumb %}
 
- {% endblock %}
+{% endblock %}
 
 {% block content %}
     <div class="max-w-7xl mx-4 xl:mx-auto">
-
         {% if not card.isActive %}
             <h1>{{ "alert.message"|trans }}</h1>
         {% endif %}
@@ -29,7 +28,6 @@
                     <h1 class="pr-6 bg-white text-2xl uppercase font-light text-gray-900">
                       {{ card.name }}
                     </h1>
-
                 </div>
             </div>
             <div class="sm:grid sm:grid-cols-2 sm:gap-8">
@@ -143,15 +141,19 @@
                 <div class="image">
                     {% if card.logo %}
                         {% set media = sulu_resolve_media(card.logo.id, 'fr') %}
-                        <a href="{{ media.url }}" data-fancybox="gallery"> <img class="rounded-xl" src="{{ media.thumbnails['600x400'] }}" title="{{ card.name }}"/></a>
+                        <a href="{{ media.url }}" class="glightbox" data-gallery="gallery" data-alt="Logo {{ card.name }}">
+                            <img class="rounded-xl" src="{{ media.thumbnails['600x400'] }}" title="{{ card.name }}" alt="Logo {{ card.name }} - {{ "card.enlarge_image"|trans }}">
+                        </a>
                     {% endif %}
                     <br>
                     {% if card.youtubeId is not empty %}
                         <iframe src="https://www.youtube-nocookie.com/embed/{{ card.youtubeId }}?loop=1&modestbranding=1"
-                                longdose="www.youtube.com/watch?v={{ card.youtubeId }}"
+                                longdesc="www.youtube.com/watch?v={{ card.youtubeId }}"
                                 allowfullscreen="true"
                                 width="100%"
-                                height="300px"></iframe>
+                                height="300px"
+                                title="{{ "card.video"|trans }} : {{ card.name }}"
+                        ></iframe>
                     {% endif %}
                 </div>
             </div>
@@ -160,9 +162,9 @@
                     {% for mediaCard in card.medias['ids'] %}
                         {% set media = sulu_resolve_media(mediaCard, 'fr') %}
                         {% if media %}
-                            <a href="{{ media.url }}"  data-fancybox="gallery"><img src="{{ media.thumbnails['massonry'] }}" title="{{ card.name }}"
-                                                          class="break-inside rounded-xl "/></a>
-
+                            <a href="{{ media.url }}" class="glightbox" data-gallery="gallery" data-alt="{{ card.name }} - {{ "card.image_gallery"|trans }}">
+                                <img src="{{ media.thumbnails['massonry'] }}" title="{{ card.name }}" class="break-inside rounded-xl" alt="{{ card.name }} - {{ "card.image_gallery"|trans }}">
+                            </a>
                         {% endif %}
                     {% endfor %}
                 {% endif %}
@@ -211,18 +213,57 @@
             </div>
         </div>
     {% endif %}
-
 {% endblock %}
 
 {% block style %}
     {{ parent() }}
     <link
-            rel="stylesheet"
-            href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.css"
-    />
+        rel="stylesheet"
+        href="{{ asset('bundles/directory/glightbox/glightbox.min.css') }}"
+    >
 {% endblock %}
+
 {% block javascripts %}
     {{ parent() }}
+    <script src="{{ asset('bundles/directory/glightbox/glightbox.min.js') }}"></script>
+    <script>
+        (function () {
+            const labels = {
+                dialog: '{{ "card.lightbox.dialog"|trans|e('js') }}',
+                close: '{{ "card.lightbox.close"|trans|e('js') }}',
+                prev: '{{ "card.lightbox.prev"|trans|e('js') }}',
+                next: '{{ "card.lightbox.next"|trans|e('js') }}'
+            };
+            let trigger = null;
 
-<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.umd.js"></script>
+            // Remember the link that opened the lightbox to give it back the focus on close
+            document.addEventListener('click', function (event) {
+                const link = event.target.closest('.glightbox');
+                if (link) {
+                    trigger = link;
+                }
+            }, true);
+
+            const lightbox = GLightbox({
+                touchNavigation: true,
+                loop: true
+            });
+
+            lightbox.on('open', function () {
+                const modal = document.getElementById('glightbox-body');
+                modal.setAttribute('aria-modal', 'true');
+                modal.setAttribute('aria-label', labels.dialog);
+                modal.querySelector('.gclose').setAttribute('aria-label', labels.close);
+                modal.querySelector('.gprev').setAttribute('aria-label', labels.prev);
+                modal.querySelector('.gnext').setAttribute('aria-label', labels.next);
+            });
+
+            lightbox.on('close', function () {
+                if (trigger) {
+                    trigger.focus();
+                    trigger = null;
+                }
+            });
+        })();
+    </script>
 {% endblock %}

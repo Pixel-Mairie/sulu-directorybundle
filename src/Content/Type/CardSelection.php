@@ -58,7 +58,7 @@ class CardSelection extends SimpleContentType implements ReferenceContentTypeInt
     public function getReferences(PropertyInterface $property, ReferenceCollectorInterface $referenceCollector, string $propertyPrefix = ''): void
     {
         $data = $property->getValue();
-        if (!isset($data) || !is_array($data)) {
+        if (! isset($data) || ! is_array($data)) {
             return;
         }
 
